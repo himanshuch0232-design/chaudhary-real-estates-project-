@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Choudhary RealEstate | Premium Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.4/css/all.min.css" integrity="sha512-d2c1DFD8WJxL7y0C+N2xS/x8rWQ63j3QQnZQKP8BkhbYPmIVvX8R8gV6z76kDYHDWycLqgz2aS8y8G1v1xW7qw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-row">
+      <a href="index.html" class="brand"><i class="fa-solid fa-building"></i><span>Choudhary</span> RealEstate</a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="agents.html">Agents</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-slider">
+        <div class="hero-slide active"></div>
+        <div class="hero-slide"></div>
+        <div class="hero-slide"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-subtitle">Luxury real estate for modern living</p>
+        <h1 class="hero-title">Find Your Dream Home</h1>
+        <p class="hero-text">Discover exclusive residences, premium investment properties, and tailored real estate solutions crafted for discerning homeowners.</p>
+        <div class="hero-actions">
+          <a href="properties.html" class="btn btn-primary">View Properties</a>
+          <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section home-search">
+      <div class="container fade-up">
+        <div class="section-title">
+          <span class="eyebrow">START YOUR SEARCH</span>
+          <h2>Find a Property That Feels Like Home</h2>
+          <p>Explore homes, apartments, villas, estates and investment opportunities in and around Punjab and other major locations.</p>
+        </div>
+        <div class="glass-card quick-search">
+          <div class="field">
+            <label for="homeQuery">Keyword</label>
+            <input id="homeQuery" type="text" placeholder="Villa, apartment, family home..." />
+          </div>
+          <div class="field">
+            <label for="homeLocation">Location</label>
+            <select id="homeLocation">
+              <option>Any Location</option>
+              <option>Ludhiana</option>
+              <option>Mohali</option>
+              <option>Chandigarh</option>
+              <option>Delhi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="homeType">Property Type</label>
+            <select id="homeType">
+              <option>Any Type</option>
+              <option>Villa</option>
+              <option>Apartment</option>
+              <option>House</option>
+              <option>Office</option>
+              <option>Estate</option>
+            </select>
+          </div>
+          <a href="properties.html" class="btn btn-primary">Search Properties</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container fade-up">
+        <div class="section-title">
+          <span class="eyebrow">FEATURED COLLECTION</span>
+          <h2>Properties Worth Discovering</h2>
+          <p>A selection of modern residences and premium spaces presented with clear details and professional guidance.</p>
+        </div>
+        <div class="properties-grid">
+          <article class="property-card fade-up">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Modern luxury villa">
+            </div>
+            <div class="property-content">
+              <span class="property-label">Villa</span>
+              <h3 class="property-title">Modern Garden Villa</h3>
+              <div class="property-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Ludhiana, Punjab</span>
+                <span>₹3.20 Cr</span>
+                <span><i class="fa-solid fa-bed"></i> 5 Beds</span>
+                <span><i class="fa-solid fa-bath"></i> 4 Baths</span>
+              </div>
+              <a href="properties.html" class="card-link">Explore Property <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+          <article class="property-card fade-up">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80" alt="Luxury apartment">
+            </div>
+            <div class="property-content">
+              <span class="property-label">Apartment</span>
+              <h3 class="property-title">Skyline Luxury Apartment</h3>
+              <div class="property-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Chandigarh</span>
+                <span>₹1.80 Cr</span>
+                <span><i class="fa-solid fa-bed"></i> 3 Beds</span>
+                <span><i class="fa-solid fa-bath"></i> 3 Baths</span>
+              </div>
+              <a href="properties.html" class="card-link">Explore Property <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+          <article class="property-card fade-up">
+            <div class="property-image">
+              <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80" alt="Premium family home">
+            </div>
+            <div class="property-content">
+              <span class="property-label">Family Home</span>
+              <h3 class="property-title">Contemporary Family Residence</h3>
+              <div class="property-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Mohali</span>
+                <span>₹2.10 Cr</span>
+                <span><i class="fa-solid fa-bed"></i> 4 Beds</span>
+                <span><i class="fa-solid fa-bath"></i> 4 Baths</span>
+              </div>
+              <a href="properties.html" class="card-link">Explore Property <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="center-action">
+          <a href="properties.html" class="btn btn-secondary">View All Properties</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="split-layout fade-up">
+          <div>
+            <span class="eyebrow">WHY CHOOSE US</span>
+            <h2>More Than Property. We Build Confidence.</h2>
+            <p class="lead">Real estate decisions involve time, money and trust. Our approach keeps the process organized, transparent and focused on your goals.</p>
+            <a href="about.html" class="btn btn-primary">Learn About Us</a>
+          </div>
+          <div class="feature-list">
+            <article class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div><h3>Transparent Process</h3><p>Clear property information, practical guidance and straightforward communication.</p></div>
+            </article>
+            <article class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div><h3>Local Knowledge</h3><p>Understand neighborhoods, access, lifestyle and the factors that influence a property.</p></div>
+            </article>
+            <article class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-handshake"></i></div>
+              <div><h3>Personal Support</h3><p>From the first enquiry to the final decision, our team stays available to help.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container fade-up">
+        <div class="section-title">
+          <span class="eyebrow">OUR PROCESS</span>
+          <h2>A Simpler Way to Move Forward</h2>
+          <p>Whether you are buying, selling or investing, our process is designed to keep every stage easy to understand.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span>01</span><h3>Tell Us Your Goal</h3><p>Share your budget, preferred location, property type and timeline.</p></article>
+          <article class="step-card"><span>02</span><h3>Explore Options</h3><p>Review suitable properties and compare the features that matter to you.</p></article>
+          <article class="step-card"><span>03</span><h3>Visit & Evaluate</h3><p>Arrange property visits and discuss questions, documents and practical considerations.</p></article>
+          <article class="step-card"><span>04</span><h3>Make Your Move</h3><p>Get support through negotiation, documentation and the next steps of your transaction.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container fade-up">
+        <div class="cta-card">
+          <div><span class="eyebrow">READY WHEN YOU ARE</span><h2>Let's Find Your Next Property</h2><p>Tell us what you are looking for and our team will help you take the next step.</p></div>
+          <div class="hero-actions"><a href="properties.html" class="btn btn-primary">Browse Properties</a><a href="contact.html" class="btn btn-secondary">Talk to Us</a></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid fade-up">
+      <div>
+        <a href="index.html" class="brand"><i class="fa-solid fa-building"></i><span>Choudhary</span> RealEstate</a>
+        <p>Premium real estate solutions in luxury markets with a dedication to excellence and integrity.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <p><i class="fa-solid fa-phone"></i> +91 6284697959</p>
+          <p><i class="fa-solid fa-envelope"></i> himanshuch0232@gmail.com</p>
+          <p><i class="fa-solid fa-location-dot"></i>Ludhiana, Punjab, India</p>
+        </div>
+      </div>
+      <div>
+        <h3>Follow Us</h3>
+        <div class="footer-social">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Choudhary RealEstate. Crafted for modern luxury real estate.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

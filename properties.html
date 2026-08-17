@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Properties | Choudhary RealEstate | Premium Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.4/css/all.min.css" integrity="sha512-d2c1DFD8WJxL7y0C+N2xS/x8rWQ63j3QQnZQKP8BkhbYPmIVvX8R8gV6z76kDYHDWycLqgz2aS8y8G1v1xW7qw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-row">
+      <a href="index.html" class="brand"><i class="fa-solid fa-building"></i><span>Choudhary</span> RealEstate</a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="agents.html">Agents</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top: 6rem;">
+      <div class="container fade-up">
+        <div class="section-title">
+          <h2>Search Properties</h2>
+          <p>Refine your search with location, property type, and price range to find the perfect home.</p>
+        </div>
+        <div class="glass-card search-panel">
+          <div class="field">
+            <label for="query">Search</label>
+            <input type="text" id="query" placeholder="Search by keyword" />
+          </div>
+          <div class="field">
+            <label for="location">Location</label>
+            <select id="location">
+              <option value="">All Locations</option><option>Mohali</option>
+              <option>Ludhiana</option>
+              <option>Chandigarh</option>
+              <option>Delhi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="type">Property Type</label>
+            <select id="type">
+              <option value="">All Types</option><option>Apartment</option>
+              <option>Villa</option>
+              <option>Townhouse</option>
+              <option>Office</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="price">Price Range</label>
+            <select id="price">
+              <option value="">Any Price</option><option>$250k - $500k</option>
+              <option>$500k - $1M</option>
+              <option>$1M - $2M</option>
+              <option>$2M+</option>
+            </select>
+          </div>
+          <button id="searchButton" type="button" class="btn btn-primary" style="grid-column: span 4;">Search Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="property-list">
+      <div class="container fade-up">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem;">
+          <div class="section-title" style="margin-bottom: 0;">
+            <h2>Featured Properties</h2>
+            <p>Handpicked luxury properties with exceptional architecture, premium amenities, and breathtaking views.</p>
+          </div>
+          <a href="add-property.html" class="btn btn-primary" style="white-space: nowrap;"><i class="fa-solid fa-plus"></i> Add Property</a>
+        </div>
+        <div class="properties-grid">
+          <article class="property-card fade-up" data-location="Ludhiana" data-type="Villa" data-price="3200000">
+            <div class="property-image"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6w_PRCsd7siKjv_ZW4zRckcr5Q9DZDIM4_aBgnucZESI9mc3EvJ9H2jg&s=10" alt="Modern villa" /></div>
+            <div class="property-content">
+              <span class="property-label">Villa</span>
+              <h3 class="property-title">Oceanfront Modern Villa</h3>
+              <div class="property-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Ludhiana, Punjab</span>
+                <span>$3.2M</span>
+                <span><i class="fa-solid fa-bed"></i> 5 Beds</span>
+                <span><i class="fa-solid fa-bath"></i> 4 Baths</span>
+              </div>
+              <button>View Details</button>
+            </div>
+          </article>
+          <article class="property-card fade-up" data-location="Delhi" data-type="Apartment" data-price="1800000">
+            <div class="property-image"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvpBlXWvYTUhRC_IXVKa9CryWkCm6G7g_gvK_uxncfp0G93bP-BIxD2aA&s=10" alt="Urban apartment" /></div>
+            <div class="property-content">
+              <span class="property-label">Apartment</span>
+              <h3 class="property-title">Skyline Penthouse Suite</h3>
+              <div class="property-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Delhi</span>
+                <span>$1.8M</span>
+                <span><i class="fa-solid fa-bed"></i> 3 Beds</span>
+                <span><i class="fa-solid fa-bath"></i> 3 Baths</span>
+              </div>
+              <button>View Details</button>
+            </div>
+          </article>
+          <article class="property-card fade-up" data-location="Chandigarh" data-type="House" data-price="2100000">
+            <div class="property-image"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80" alt="Luxury home" /></div>
+            <div class="property-content">
+              <span class="property-label">House</span>
+              <h3 class="property-title">Luxury Family Residence</h3>
+              <div class="property-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Chandigarh</span>
+                <span>$2.1M</span>
+                <span><i class="fa-solid fa-bed"></i> 4 Beds</span>
+                <span><i class="fa-solid fa-bath"></i> 4 Baths</span>
+              </div>
+              <button>View Details</button>
+            </div>
+          </article>
+          <article class="property-card fade-up" data-location="Ludhiana" data-type="Townhouse" data-price="1100000">
+            <div class="property-image"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80" alt="Contemporary residence" /></div>
+            <div class="property-content">
+              <span class="property-label">Townhouse</span>
+              <h3 class="property-title">Contemporary Townhouse</h3>
+              <div class="property-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Ludhiana, Punjab</span>
+                <span>$1.1M</span>
+                <span><i class="fa-solid fa-bed"></i> 3 Beds</span>
+                <span><i class="fa-solid fa-bath"></i> 3 Baths</span>
+              </div>
+              <button>View Details</button>
+            </div>
+          </article>
+          <article class="property-card fade-up" data-location="Mohali, Punjab" data-type="Estate" data-price="4600000">
+            <div class="property-image"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Estate property" /></div>
+            <div class="property-content">
+              <span class="property-label">Estate</span>
+              <h3 class="property-title">Private Estate with Pool</h3>
+              <div class="property-meta">
+                <span><i class="fa-solid fa-location-dot"></i>Mohali, Punjab</span>
+                <span>$4.6M</span>
+                <span><i class="fa-solid fa-bed"></i> 6 Beds</span>
+                <span><i class="fa-solid fa-bath"></i> 5 Baths</span>
+              </div>
+              <button>View Details</button>
+            </div>
+          </article>
+          <article class="property-card fade-up" data-location="Delhi, India" data-type="Condo" data-price="1500000">
+            <div class="property-image"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcTiia7PONcr8Rdtj6hDaH319adq0MhXGA9sFH-sAX0Gdi3K8F4wjpVUhy&s=10" alt="Luxury condo" /></div>
+            <div class="property-content">
+              <span class="property-label">Condo</span>
+              <h3 class="property-title">Luxury Beachfront Condo</h3>
+              <div class="property-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Delhi, India</span>
+                <span>$1.5M</span>
+                <span><i class="fa-solid fa-bed"></i> 2 Beds</span>
+                <span><i class="fa-solid fa-bath"></i> 2 Baths</span>
+              </div>
+              <button>View Details</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section section-alt">
+      <div class="container fade-up">
+        <div class="section-title">
+          <span class="eyebrow">PROPERTY CATEGORIES</span>
+          <h2>Choose the Space That Fits Your Lifestyle</h2>
+          <p>Browse different property categories and then use the search controls above to narrow your options.</p>
+        </div>
+        <div class="category-grid">
+          <a class="category-card" href="#property-list"><i class="fa-solid fa-house"></i><h3>Family Homes</h3><p>Comfortable spaces designed for everyday living.</p></a>
+          <a class="category-card" href="#property-list"><i class="fa-solid fa-building"></i><h3>Luxury Apartments</h3><p>Modern apartments with premium amenities and locations.</p></a>
+          <a class="category-card" href="#property-list"><i class="fa-solid fa-water-ladder"></i><h3>Villas & Estates</h3><p>Private properties for clients seeking extra space and privacy.</p></a>
+          <a class="category-card" href="#property-list"><i class="fa-solid fa-briefcase"></i><h3>Commercial</h3><p>Spaces for offices, businesses and long-term opportunities.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container fade-up">
+        <div class="split-layout">
+          <div>
+            <span class="eyebrow">PROPERTY CHECKLIST</span>
+            <h2>What to Consider Before Choosing</h2>
+            <p class="lead">A good property is about more than appearance. Compare the factors that affect daily life, future plans and overall value.</p>
+          </div>
+          <div class="check-list">
+            <div><i class="fa-solid fa-circle-check"></i><span>Location, connectivity and nearby facilities</span></div>
+            <div><i class="fa-solid fa-circle-check"></i><span>Property size, layout and natural light</span></div>
+            <div><i class="fa-solid fa-circle-check"></i><span>Budget, maintenance and ongoing costs</span></div>
+            <div><i class="fa-solid fa-circle-check"></i><span>Neighborhood suitability and future requirements</span></div>
+            <div><i class="fa-solid fa-circle-check"></i><span>Documentation and transaction requirements</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container fade-up">
+        <div class="cta-card">
+          <div><span class="eyebrow">CAN'T FIND THE RIGHT MATCH?</span><h2>Tell Us What You Need</h2><p>Send your preferred location, budget and property type and let our team help you shortlist options.</p></div>
+          <a href="contact.html" class="btn btn-primary">Request Assistance</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid fade-up">
+      <div>
+        <a href="index.html" class="brand"><i class="fa-solid fa-building"></i><span>Choudhary</span> RealEstate</a>
+        <p>Premium real estate solutions in luxury markets with a dedication to excellence and integrity.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <p><i class="fa-solid fa-phone"></i> +91 6284697959</p>
+          <p><i class="fa-solid fa-envelope"></i> himanshuch0232@gmail.com</p>
+          <p><i class="fa-solid fa-location-dot"></i>Ludhiana, Punjab, India</p>
+        </div>
+      </div>
+      <div>
+        <h3>Follow Us</h3>
+        <div class="footer-social">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Choudhary RealEstate. Crafted for modern luxury real estate.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

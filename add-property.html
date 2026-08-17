@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Property | Choudhary RealEstate | Premium Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.4/css/all.min.css" integrity="sha512-d2c1DFD8WJxL7y0C+N2xS/x8rWQ63j3QQnZQKP8BkhbYPmIVvX8R8gV6z76kDYHDWycLqgz2aS8y8G1v1xW7qw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .add-property-form {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .form-section {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 28px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .form-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .form-section h3 i {
+      color: var(--accent);
+      font-size: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row.full {
+      grid-template-columns: 1fr;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-field label {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.95rem;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .form-field input.error,
+    .form-field select.error,
+    .form-field textarea.error {
+      border-color: #ff4757;
+      background: rgba(255, 71, 87, 0.15);
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 120px;
+      font-family: inherit;
+    }
+
+    .error-message {
+      font-size: 0.875rem;
+      color: #ff4757;
+      display: none;
+      margin-top: 0.25rem;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .btn-submit {
+      padding: 1rem 2.5rem;
+      background: var(--accent);
+      color: #07110c;
+      border: none;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      font-size: 1rem;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.1);
+    }
+
+    .btn-cancel {
+      padding: 1rem 2.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+      font-size: 1rem;
+    }
+
+    .btn-cancel:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .amenity-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .amenity-checkbox input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+
+    .amenity-checkbox label {
+      cursor: pointer;
+      margin: 0;
+    }
+
+    @media (max-width: 820px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .amenities-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-actions {
+        flex-direction: column;
+      }
+
+      .btn-submit,
+      .btn-cancel {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-row">
+      <a href="index.html" class="brand"><i class="fa-solid fa-building"></i><span>Choudhary</span> RealEstate</a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="agents.html">Agents</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top: 6rem;">
+      <div class="container fade-up">
+        <div class="section-title">
+          <h2>Add New Property</h2>
+          <p>Fill in the details below to list a new property on our platform.</p>
+        </div>
+
+        <form class="add-property-form" id="addPropertyForm">
+          <!-- Basic Information -->
+          <div class="form-section">
+            <h3><i class="fa-solid fa-info-circle"></i> Basic Information</h3>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="propertyTitle">Property Title *</label>
+                <input type="text" id="propertyTitle" placeholder="e.g., Modern Luxury Villa" required />
+                <span class="error-message" id="titleError"></span>
+              </div>
+              <div class="form-field">
+                <label for="propertyType">Property Type *</label>
+                <select id="propertyType" required>
+                  <option value="">Select Type</option>
+                  <option value="Villa">Villa</option>
+                  <option value="Apartment">Apartment</option>
+                  <option value="House">House</option>
+                  <option value="Townhouse">Townhouse</option>
+                  <option value="Condo">Condo</option>
+                  <option value="Estate">Estate</option>
+                </select>
+                <span class="error-message" id="typeError"></span>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-field">
+                <label for="propertyDescription">Description *</label>
+                <textarea id="propertyDescription" placeholder="Describe the property and its features..." required></textarea>
+                <span class="error-message" id="descriptionError"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Details -->
+          <div class="form-section">
+            <h3><i class="fa-solid fa-map-location-dot"></i> Location Details</h3>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="propertyLocation">Location *</label>
+                <input type="text" id="propertyLocation" placeholder="e.g., New York, NY" required />
+                <span class="error-message" id="locationError"></span>
+              </div>
+              <div class="form-field">
+                <label for="propertyAddress">Address *</label>
+                <input type="text" id="propertyAddress" placeholder="Street address" required />
+                <span class="error-message" id="addressError"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Property Details -->
+          <div class="form-section">
+            <h3><i class="fa-solid fa-ruler-combined"></i> Property Details</h3>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="propertyBeds">Number of Bedrooms *</label>
+                <input type="number" id="propertyBeds" placeholder="e.g., 5" min="1" required />
+                <span class="error-message" id="bedsError"></span>
+              </div>
+              <div class="form-field">
+                <label for="propertyBaths">Number of Bathrooms *</label>
+                <input type="number" id="propertyBaths" placeholder="e.g., 4" min="1" required />
+                <span class="error-message" id="bathsError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="propertyArea">Area (Sq. Ft.) *</label>
+                <input type="number" id="propertyArea" placeholder="e.g., 5000" min="1" required />
+                <span class="error-message" id="areaError"></span>
+              </div>
+              <div class="form-field">
+                <label for="propertyPrice">Price ($) *</label>
+                <input type="number" id="propertyPrice" placeholder="e.g., 3200000" min="1" required />
+                <span class="error-message" id="priceError"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Amenities -->
+          <div class="form-section">
+            <h3><i class="fa-solid fa-star"></i> Amenities</h3>
+            <div class="amenities-grid">
+              <div class="amenity-checkbox">
+                <input type="checkbox" id="amenity-pool" value="Swimming Pool">
+                <label for="amenity-pool">Swimming Pool</label>
+              </div>
+              <div class="amenity-checkbox">
+                <input type="checkbox" id="amenity-gym" value="Gym">
+                <label for="amenity-gym">Gym</label>
+              </div>
+              <div class="amenity-checkbox">
+                <input type="checkbox" id="amenity-garage" value="Garage">
+                <label for="amenity-garage">Garage</label>
+              </div>
+              <div class="amenity-checkbox">
+                <input type="checkbox" id="amenity-garden" value="Garden">
+                <label for="amenity-garden">Garden</label>
+              </div>
+              <div class="amenity-checkbox">
+                <input type="checkbox" id="amenity-ac" value="Air Conditioning">
+                <label for="amenity-ac">Air Conditioning</label>
+              </div>
+              <div class="amenity-checkbox">
+                <input type="checkbox" id="amenity-security" value="Security">
+                <label for="amenity-security">24/7 Security</label>
+              </div>
+              <div class="amenity-checkbox">
+                <input type="checkbox" id="amenity-parking" value="Parking">
+                <label for="amenity-parking">Covered Parking</label>
+              </div>
+              <div class="amenity-checkbox">
+                <input type="checkbox" id="amenity-kitchen" value="Modern Kitchen">
+                <label for="amenity-kitchen">Modern Kitchen</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="form-section">
+            <h3><i class="fa-solid fa-phone"></i> Contact Information</h3>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="agentName">Agent Name *</label>
+                <input type="text" id="agentName" placeholder="Your name" required />
+                <span class="error-message" id="agentNameError"></span>
+              </div>
+              <div class="form-field">
+                <label for="agentEmail">Email *</label>
+                <input type="email" id="agentEmail" placeholder="your@email.com" required />
+                <span class="error-message" id="agentEmailError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="agentPhone">Phone Number *</label>
+                <input type="tel" id="agentPhone" placeholder="+1 (555) 123-4567" required />
+                <span class="error-message" id="agentPhoneError"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Property Image -->
+          <div class="form-section">
+            <h3><i class="fa-solid fa-image"></i> Property Image</h3>
+            <div class="form-row full">
+              <div class="form-field">
+                <label for="propertyImage">Image URL</label>
+                <input type="url" id="propertyImage" placeholder="https://example.com/image.jpg" />
+                <span class="error-message" id="imageError"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button type="submit" class="btn-submit"><i class="fa-solid fa-check"></i> Add Property</button>
+            <a href="properties.html" class="btn-cancel"><i class="fa-solid fa-times"></i> Cancel</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  
+    <section class="section section-alt">
+      <div class="container fade-up">
+        <div class="section-title">
+          <span class="eyebrow">PROPERTY SUBMISSION</span>
+          <h2>Prepare a Strong Property Listing</h2>
+          <p>Good property information helps visitors understand the space quickly. Use clear descriptions, accurate details and a high-quality image.</p>
+        </div>
+        <div class="submission-tips">
+          <div><i class="fa-solid fa-camera"></i><h3>Use a Clear Image</h3><p>Choose a bright, high-quality property image that represents the listing accurately.</p></div>
+          <div><i class="fa-solid fa-pen-to-square"></i><h3>Write Useful Details</h3><p>Include location, size, rooms, amenities and other features that help a buyer compare options.</p></div>
+          <div><i class="fa-solid fa-circle-check"></i><h3>Check Before Submitting</h3><p>Review contact details and property information before clicking Add Property.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid fade-up">
+      <div>
+        <a href="index.html" class="brand"><i class="fa-solid fa-building"></i><span>Choudhary</span> RealEstate</a>
+        <p>Premium real estate solutions in luxury markets with a dedication to excellence and integrity.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <p><i class="fa-solid fa-phone"></i> +1 800 123 4567</p>
+          <p><i class="fa-solid fa-envelope"></i> hello@choudharyrealestate.com</p>
+          <p><i class="fa-solid fa-location-dot"></i> 125 Luxury Ave, Beverly Hills</p>
+        </div>
+      </div>
+      <div>
+        <h3>Follow Us</h3>
+        <div class="footer-social">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Choudhary RealEstate. Crafted for modern luxury real estate.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const addPropertyForm = document.getElementById('addPropertyForm');
+
+    function validatePropertyTitle(title) {
+      title = title.trim();
+      if (!title) return { valid: false, message: 'Property title is required.' };
+      if (title.length < 5) return { valid: false, message: 'Title must be at least 5 characters.' };
+      return { valid: true, message: '' };
+    }
+
+    function validatePropertyType(type) {
+      if (!type) return { valid: false, message: 'Property type is required.' };
+      return { valid: true, message: '' };
+    }
+
+    function validatePropertyDescription(desc) {
+      desc = desc.trim();
+      if (!desc) return { valid: false, message: 'Description is required.' };
+      if (desc.length < 20) return { valid: false, message: 'Description must be at least 20 characters.' };
+      return { valid: true, message: '' };
+    }
+
+    function validateLocation(location) {
+      location = location.trim();
+      if (!location) return { valid: false, message: 'Location is required.' };
+      return { valid: true, message: '' };
+    }
+
+    function validateAddress(address) {
+      address = address.trim();
+      if (!address) return { valid: false, message: 'Address is required.' };
+      return { valid: true, message: '' };
+    }
+
+    function validateNumber(value, fieldName, min = 1) {
+      const num = parseInt(value);
+      if (isNaN(num) || num < min) return { valid: false, message: `${fieldName} must be a valid number (minimum ${min}).` };
+      return { valid: true, message: '' };
+    }
+
+    function validateEmail(email) {
+      email = email.trim();
+      if (!email) return { valid: false, message: 'Email is required.' };
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) return { valid: false, message: 'Please enter a valid email address.' };
+      return { valid: true, message: '' };
+    }
+
+    function validatePhone(phone) {
+      phone = phone.trim();
+      if (!phone) return { valid: false, message: 'Phone number is required.' };
+      const phoneRegex = /^[+]?[(]?[0-9]{1,4}[)]?[-\s.]?[(]?[0-9]{1,4}[)]?[-\s.]?[0-9]{1,9}$/;
+      if (!phoneRegex.test(phone)) return { valid: false, message: 'Please enter a valid phone number.' };
+      return { valid: true, message: '' };
+    }
+
+    function validateName(name) {
+      name = name.trim();
+      if (!name) return { valid: false, message: 'Name is required.' };
+      if (name.length < 2) return { valid: false, message: 'Name must be at least 2 characters.' };
+      if (!/^[a-zA-Z\s'-]+$/.test(name)) return { valid: false, message: 'Name can only contain letters, spaces, hyphens, and apostrophes.' };
+      return { valid: true, message: '' };
+    }
+
+    function clearErrors() {
+      const errorElements = document.querySelectorAll('.error-message');
+      errorElements.forEach(el => el.classList.remove('show'));
+      const inputs = document.querySelectorAll('input, select, textarea');
+      inputs.forEach(el => el.classList.remove('error'));
+    }
+
+    function showError(fieldId, errorId, message) {
+      const field = document.getElementById(fieldId);
+      const errorElement = document.getElementById(errorId);
+      if (field && errorElement) {
+        field.classList.add('error');
+        errorElement.textContent = message;
+        errorElement.classList.add('show');
+      }
+    }
+
+    addPropertyForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearErrors();
+
+      const titleVal = document.getElementById('propertyTitle').value;
+      const typeVal = document.getElementById('propertyType').value;
+      const descVal = document.getElementById('propertyDescription').value;
+      const locationVal = document.getElementById('propertyLocation').value;
+      const addressVal = document.getElementById('propertyAddress').value;
+      const bedsVal = document.getElementById('propertyBeds').value;
+      const bathsVal = document.getElementById('propertyBaths').value;
+      const areaVal = document.getElementById('propertyArea').value;
+      const priceVal = document.getElementById('propertyPrice').value;
+      const agentNameVal = document.getElementById('agentName').value;
+      const agentEmailVal = document.getElementById('agentEmail').value;
+      const agentPhoneVal = document.getElementById('agentPhone').value;
+
+      const titleValidation = validatePropertyTitle(titleVal);
+      const typeValidation = validatePropertyType(typeVal);
+      const descValidation = validatePropertyDescription(descVal);
+      const locationValidation = validateLocation(locationVal);
+      const addressValidation = validateAddress(addressVal);
+      const bedsValidation = validateNumber(bedsVal, 'Bedrooms');
+      const bathsValidation = validateNumber(bathsVal, 'Bathrooms');
+      const areaValidation = validateNumber(areaVal, 'Area', 100);
+      const priceValidation = validateNumber(priceVal, 'Price', 1000);
+      const agentNameValidation = validateName(agentNameVal);
+      const agentEmailValidation = validateEmail(agentEmailVal);
+      const agentPhoneValidation = validatePhone(agentPhoneVal);
+
+      let isValid = true;
+
+      if (!titleValidation.valid) {
+        showError('propertyTitle', 'titleError', titleValidation.message);
+        isValid = false;
+      }
+      if (!typeValidation.valid) {
+        showError('propertyType', 'typeError', typeValidation.message);
+        isValid = false;
+      }
+      if (!descValidation.valid) {
+        showError('propertyDescription', 'descriptionError', descValidation.message);
+        isValid = false;
+      }
+      if (!locationValidation.valid) {
+        showError('propertyLocation', 'locationError', locationValidation.message);
+        isValid = false;
+      }
+      if (!addressValidation.valid) {
+        showError('propertyAddress', 'addressError', addressValidation.message);
+        isValid = false;
+      }
+      if (!bedsValidation.valid) {
+        showError('propertyBeds', 'bedsError', bedsValidation.message);
+        isValid = false;
+      }
+      if (!bathsValidation.valid) {
+        showError('propertyBaths', 'bathsError', bathsValidation.message);
+        isValid = false;
+      }
+      if (!areaValidation.valid) {
+        showError('propertyArea', 'areaError', areaValidation.message);
+        isValid = false;
+      }
+      if (!priceValidation.valid) {
+        showError('propertyPrice', 'priceError', priceValidation.message);
+        isValid = false;
+      }
+      if (!agentNameValidation.valid) {
+        showError('agentName', 'agentNameError', agentNameValidation.message);
+        isValid = false;
+      }
+      if (!agentEmailValidation.valid) {
+        showError('agentEmail', 'agentEmailError', agentEmailValidation.message);
+        isValid = false;
+      }
+      if (!agentPhoneValidation.valid) {
+        showError('agentPhone', 'agentPhoneError', agentPhoneValidation.message);
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      // Success message
+      alert(`Thank you! Property "${titleVal}" has been added successfully. We will review it and add it to our listings.`);
+      addPropertyForm.reset();
+      setTimeout(() => {
+        window.location.href = 'properties.html';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

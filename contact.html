@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Choudhary RealEstate | Premium Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.4/css/all.min.css" integrity="sha512-d2c1DFD8WJxL7y0C+N2xS/x8rWQ63j3QQnZQKP8BkhbYPmIVvX8R8gV6z76kDYHDWycLqgz2aS8y8G1v1xW7qw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-row">
+      <a href="index.html" class="brand"><i class="fa-solid fa-building"></i><span>Choudhary</span> RealEstate</a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="agents.html">Agents</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top: 6rem;">
+      <div class="container fade-up">
+        <div class="section-title">
+          <h2>Contact Us</h2>
+          <p>Reach out to schedule a private consultation, request a property tour, or discuss your investment goals.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="form-grid">
+              <div class="form-field">
+                <input id="contactName" type="text" placeholder="Full Name" />
+                <span class="error-message" id="nameError"></span>
+              </div>
+              <div class="form-field">
+                <input id="contactEmail" type="email" placeholder="Email Address" />
+                <span class="error-message" id="emailError"></span>
+              </div>
+              <div class="form-field">
+                <input id="contactPhone" type="tel" placeholder="Phone Number" />
+                <span class="error-message" id="phoneError"></span>
+              </div>
+              <div class="form-field">
+                <textarea id="contactMessage" placeholder="Your message"></textarea>
+                <span class="error-message" id="messageError"></span>
+              </div>
+            </div>
+            <button id="contactSubmit" type="button">Submit Message</button>
+          </div>
+          <div class="map-card">
+            <iframe
+              class="google-map"
+              src="https://www.google.com/maps?q=Tajpur+Road,+Ludhiana,+Punjab,+India&output=embed"
+              title="Choudhary RealEstate location on Google Maps"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section section-alt">
+      <div class="container fade-up">
+        <div class="contact-info-grid">
+          <article class="contact-info-card"><i class="fa-solid fa-phone"></i><h3>Call Us</h3><p>+91 6284697959</p><a href="tel:+91 6284697959">Call now <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="contact-info-card"><i class="fa-solid fa-envelope"></i><h3>Email Us</h3><p>himanshuch0232@gmail.com</p><a href="mailto:himanshuch0232@gmail.com">Send email <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="contact-info-card"><i class="fa-solid fa-location-dot"></i><h3>Visit Us</h3><p>Ludhiana, Punjab, India</p><a href="https://www.google.com/maps/search/?api=1&query=Tajpur+Road%2C+Ludhiana%2C+Punjab%2C+India" target="_blank" rel="noopener">Open map <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="contact-info-card"><i class="fa-solid fa-clock"></i><h3>Availability</h3><p>Contact our team to arrange a suitable consultation time.</p><a href="#contactName">Start enquiry <i class="fa-solid fa-arrow-right"></i></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container fade-up">
+        <div class="section-title">
+          <span class="eyebrow">FREQUENT QUESTIONS</span>
+          <h2>Before You Contact Us</h2>
+        </div>
+        <div class="faq-grid">
+          <details><summary>What information should I share?</summary><p>Tell us your preferred location, property type, approximate budget and whether you want to buy, sell, rent or invest.</p></details>
+          <details><summary>Can I request a property visit?</summary><p>Yes. Use the contact form to tell us which property or type of property you want to explore.</p></details>
+          <details><summary>Can you help with selling a property?</summary><p>Yes. Our services include property selling support and marketing-oriented assistance.</p></details>
+          <details><summary>Can I submit a property to the website?</summary><p>Use the Add Property page to enter property details and contact information.</p></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid fade-up">
+      <div>
+        <a href="index.html" class="brand"><i class="fa-solid fa-building"></i><span>Choudhary</span> RealEstate</a>
+        <p>Premium real estate solutions in luxury markets with a dedication to excellence and integrity.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <p><i class="fa-solid fa-phone"></i> +91 6284697959</p>
+          <p><i class="fa-solid fa-envelope"></i> himanshuch0232@gmail.com</p>
+          <p><i class="fa-solid fa-location-dot"></i>Ludhiana, Punjab, India</p>
+        </div>
+      </div>
+      <div>
+        <h3>Follow Us</h3>
+        <div class="footer-social">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Choudhary RealEstate. Crafted for modern luxury real estate.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
